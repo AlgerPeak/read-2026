@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>陈旭组 27 篇 · 卡片</title>
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="二十七篇">
+<meta name="theme-color" content="#9a5b3a">
+<style>
+:root{--ink:#1f2328;--ink2:#3d434b;--mut:#747980;--faint:#a2a6ac;--line:#e6e4df;
+      --bg:#fbfaf7;--card:#fff;--acc:#9a5b3a;--acc-soft:#f3e9e2;--quote:#f7f4ef}
+@media (prefers-color-scheme: dark){
+  :root{--ink:#ecebe6;--ink2:#cfcec8;--mut:#9a9a94;--faint:#6f6f6a;--line:#31312e;
+        --bg:#141413;--card:#1c1c1a;--acc:#d08a63;--acc-soft:#2a211c;--quote:#211f1c}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink2);
+  font:16.5px/1.8 -apple-system,"PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;
+  padding:0 max(16px,env(safe-area-inset-left)) calc(40px + env(safe-area-inset-bottom));
+  -webkit-font-smoothing:antialiased}
+header{padding:calc(22px + env(safe-area-inset-top)) 4px 4px}
+.kicker{margin:0 0 10px;font-size:12px;letter-spacing:.14em;color:var(--faint)}
+h1{margin:0 0 10px;font-size:27px;line-height:1.35;color:var(--ink);font-weight:700;letter-spacing:-.01em}
+.sub{margin:0 0 14px;font-size:14.5px;line-height:1.7;color:var(--mut)}
+.bar{display:flex;align-items:center;gap:10px;margin:0 0 4px}
+.bar .cnt{font-size:13px;color:var(--mut);white-space:nowrap}
+.bar .cnt b{color:var(--acc);font-variant-numeric:tabular-nums}
+.bar .track{flex:1;height:3px;border-radius:2px;background:var(--line);overflow:hidden}
+.bar .track i{display:block;height:100%;width:0;background:var(--acc);transition:width .25s ease}
+nav.jump{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0 6px}
+nav.jump a{font-size:12.5px;line-height:1;padding:8px 11px;border-radius:999px;text-decoration:none;
+  background:var(--card);border:1px solid var(--line);color:var(--ink2)}
+nav.jump a b{color:var(--acc);font-weight:600;margin-left:3px}
+h2.grp{margin:30px 0 12px;font-size:13px;letter-spacing:.1em;color:var(--faint);font-weight:600;
+  display:flex;align-items:baseline;gap:8px}
+h2.grp span{font-size:11.5px;letter-spacing:.04em}
+main{display:flex;flex-direction:column;gap:12px}
+details.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+details.card[open]{border-color:color-mix(in srgb,var(--acc) 35%,var(--line))}
+summary{list-style:none;cursor:pointer;padding:16px 16px 15px;display:block;-webkit-tap-highlight-color:transparent}
+summary::-webkit-details-marker{display:none}
+.row1{display:flex;align-items:baseline;gap:8px;margin:0 0 7px}
+.no{font-size:12px;color:var(--acc);letter-spacing:.06em;flex:none;padding-top:3px;font-variant-numeric:tabular-nums}
+.ttl{font-size:17px;line-height:1.45;color:var(--ink);font-weight:650}
+.venue{font-size:11.5px;color:var(--faint);margin:0 0 9px}
+.one{margin:0 0 10px;font-size:15px;line-height:1.72;color:var(--ink2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:11.5px;line-height:1;padding:5px 9px;border-radius:999px;background:var(--acc-soft);
+  color:var(--acc);font-variant-numeric:tabular-nums}
+.more-hint{margin:12px 0 0;font-size:12px;color:var(--faint);display:flex;align-items:center;gap:6px}
+.more-hint .chev{transition:transform .2s ease;display:inline-block}
+details[open] .more-hint .chev{transform:rotate(90deg)}
+.body{padding:2px 16px 18px;border-top:1px solid var(--line)}
+.body h3{margin:18px 0 6px;font-size:12px;letter-spacing:.12em;color:var(--faint);font-weight:600}
+.body p{margin:0;font-size:15.5px;line-height:1.78;color:var(--ink2)}
+.body blockquote{margin:10px 0 0;padding:11px 13px;border-left:3px solid var(--acc);
+  background:var(--quote);border-radius:0 8px 8px 0;font-size:14.5px;line-height:1.72;color:var(--ink2)}
+.tail{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px}
+.tail a{font-size:14px;color:var(--acc);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--acc) 40%,transparent)}
+.read{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;color:var(--mut);cursor:pointer;user-select:none;padding:6px 2px}
+.read input{width:17px;height:17px;accent-color:var(--acc);margin:0;cursor:pointer}
+details.is-read .ttl{color:var(--mut)}
+details.is-read .no::after{content:" ✓";color:var(--acc)}
+footer{margin-top:28px;font-size:12.5px;line-height:1.8;color:var(--faint);text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <p class="kicker">陈旭组 · 社会模拟 · 角色扮演 · 智能体记忆</p>
+  <h1>二十七篇，一篇一卡</h1>
+  <p class="sub">每张卡说清四件事：在问什么、怎么做的、数据长什么样、怎么验证的。数字都从原文核出来，没给的写「材料未给出」。</p>
+  <div class="bar"><span class="cnt">已读 <b id="cnt">0</b>/27</span><span class="track"><i id="bar"></i></span></div>
+  <nav class="jump"><a href="#gb1">第一批<b>6</b></a><a href="#gb2">第二批<b>7</b></a><a href="#gb3">第三批<b>8</b></a><a href="#gb4">第四批<b>5</b></a><a href="#gb5">第五批<b>1</b></a></nav>
+</header>
+<main>
+<h2 class="grp" id="gb1">第一批 · 社会模拟主线 <span>6 篇</span></h2>
+
+<details class="card" data-k="r1-recagent">
+  <summary>
+    <div class="row1"><span class="no">01</span><span class="ttl">RecAgent · 用大模型智能体替真人当用户</span></div>
+    <p class="venue">ACM TOIS 2024</p>
+    <p class="one">大模型智能体能替真人当用户，行为比真人低 8%，还能复现信息茧房和从众。</p>
+    <div class="chips"><span class="chip">比真人低 8%</span><span class="chip">50 智能体跑 50 轮</span><span class="chip">熵抬高 52.6%</span></div>
+    <p class="more-hint"><span class="chev">›</span> <span class="hint-t">展开看数据和方法</span></p>
+  </summary>
+  <div class="body">
+    <h3>在问什么</h3><p>大语言模型到底能不能用来模拟用户行为。</p>
+    <h3>怎么做的</h3><p>输入是画像和真实交互记录，每个用户一个智能体，由画像、记忆、动作三个模块驱动。记忆分感知、短期、长期三层：相似的观察反复出现，短期记忆强化成长期记忆，还能基于长期记忆做反思。动作模块输出搜索、浏览、点击、翻页四类推荐行为和聊天、广播两类社交行为。例：从 MovieLens-1M 抽一个用户，用她此前的物品填画像，把答案和负样本拼成列表让她挑。</p>
+    <h3>数据长什么样</h3><p>真实数据来自 MovieLens-1M，抽 20 个用户，每人最后 a 个物品留作标准答案，其余物品初始化画像。画像里的五类行为特征（观众型、探索型、挑剔型、闲聊型、发帖型）由 ChatGPT 归纳得出。画像构造有三条路：手工编写、GPT 补全、真实数据对齐，可混用。信息茧房实验部署 50 个智能体，每轮推 5 个条目；从众实验用 5 个社交关系足够多的智能体。</p>
+    <blockquote>「David Smith，25 岁的男摄影师」；特质「有同情心」「有抱负」「乐观」，兴趣「科幻片」「喜剧视频」。行为特征如「观众型（Watcher）：带这个特征的用户会主动给互动过的物品留下反馈和评分」。</blockquote>
+    <h3>怎么验证的</h3><p>指标 p = Σ|T_u ∩ S_u| / |T_u|，越大越好。基线是 Embedding 和 RecSim，另请真人做同一份列表的选择，记为 Real Human。行为可信度用 MovieLens-1M 的 20 个用户。记忆任务每项 20 对样本、三位标注员；记忆变体抽 15 个行为用例，三位标注员打 1 到 5 分。种子数材料未给出。</p>
+    <h3>结果</h3><p>推荐行为上，模拟器平均比最强基线高约 68%，只比真人低 8%。记忆摘要任务里约 40% 的标注认为 RecAgent 更像人，只比 NH 低 1.7%；反思任务高约 3.3%。信息茧房跑 50 轮，熵比最大值降约 8.5%。每轮干预比每 5 轮、每 10 轮干预把熵分别抬高约 15.3% 和 19.6%；N=3、N=5 比 N=1 高约 30.8% 和 52.6%。</p>
+    <h3>边界</h3><p>作者自陈三条：按轮推进，时间被离散化，用户没法在轮与轮之间行动；没有专门微调 LLM 来提升对推荐问题的适应性；提示词按行为逐个设计，对其他 LLM 未必稳，ChatGPT 和 GPT-4 可能各要一套。还声明只覆盖推荐系统和社交网络。材料里还能看到：行为可信度只抽了 MovieLens-1M 的 20 个用户，记忆人评只有三位标注员。</p>
+    <div class="tail"><a href="full/b1/#vol-V1">读全文 →</a><label class="read"><input type="checkbox">已读</label></div>
+  </div>
+</details>
+
+<details class="card" data-k="r12-homans">
+  <summary>
+    <div class="row1"><span class="no">02</span><span class="ttl">霍曼斯 · 用 LLM 智能体验证社会交换理论</span></div>
+    <p class="venue">ACL 2025</p>
+    <p class="one">霍曼斯的社会交换理论在三个 LLM 智能体的小社会里站得住，行为与人对得上。</p>
+    <div class="chips"><span class="chip">3 个智能体</span><span class="chip">6 条命题</span><span class="chip">10 轮约 35 美元</span></div>
+    <p class="more-hint"><span class="chev">›</span> <span class="hint-t">展开看数据和方法</span></p>
+  </summary>
+  <div class="body">
+    <h3>在问什么</h3><p>霍曼斯 1958 年提出的 SET 有六条命题；真人研究变量难控、成本高，传统 ABM 又被预设规则和简单函数捆住，抓不住认知与情绪。那能不能用 LLM 智能体搭一个可控的社会，把六条命题逐条查一遍？</p>
+    <h3>怎么做的</h3><p>输入是三个智能体 A、B、C，各拿 5 个自己那类资源。每轮两段：先协商，提交易、接受、拒绝或轮空；再交换，分配时选履约或不履约，然后更新 1–5 档好感度。决策时算情绪和社会因素并给理由。输出是每轮交换记录和好感度。计分：三个不同资源一组 9 分，两个 4 分，单个 1 分；10 个 A、15 个 B、20 个 C 合计 115 分。</p>
+    <h3>数据长什么样</h3><p>数据是作者自建智能体社会跑出的行为记录。三个 LLM 智能体各持一类资源；另有一场人机实验，三名研究生被试扮智能体 C，对面是智能体 A、B。基础模型只有 Claude 3.5 Sonnet，claude-3-5-sonnet-20240620，温度 0.5，Top-p 0.9。跑多少次材料未给出；一次 10 轮约 35 美元。</p>
+    <blockquote>好感度五档里最高那档：「5：长期互相支持，形成很深的信任。比如愿意为维持关系让步，或者在别人面前维护你的利益。」初始分配写成「Alice：A = 5；Bob：B = 5；Carol：C = 5」。</blockquote>
+    <h3>怎么验证的</h3><p>指标是智能体行为跟霍曼斯 SET 六条命题对不对得上，人类那侧参照三名研究生被试的表现。材料没点名任何模型基线，也没报种子数、测试样本量或统计检验，这几项材料未给出。唯一能核的规模数字是成本：一次 10 轮实验约 35 美元，作者说成本卡在这里，大规模实验难做。</p>
+    <h3>结果</h3><p>结论是定性的：三个智能体与霍曼斯 SET 的六条命题对得很齐，行为和人对得上，材料没给量化效应量或提升幅度。能摆的数字都在设定里：三个智能体、六条命题、好感度五档；计分三个不同资源一组 9 分、两个 4 分、单个 1 分；一次 10 轮实验约 35 美元。</p>
+    <h3>边界</h3><p>作者自陈四条：协商协议结构化、资源类型基础，环境偏简化；受 LLM API 成本限制，试次和轮数有限；对智能体内部思考过程和交换行为的分析还不够全面；没考虑文化因素。材料里还能一眼看到两处：基础模型只有 Claude 3.5 Sonnet，人机实验只有三名研究生被试，验证是把行为对照六条命题，材料没提独立评审。</p>
+    <div class="tail"><a href="full/b1/#vol-V2">读全文 →</a><label class="read"><input type="checkbox">已读</label></div>
+  </div>
+</details>
+
+<details class="card" data-k="r15-yulan-onesim">
+  <summary>
+    <div class="row1"><span class="no">03</span><span class="ttl">YuLan-OneSim · 下一代大模型社会模拟器</span></div>
+    <p class="venue">arXiv 2025</p>
+    <p class="one">不写代码就能搭社会模拟，上限十万个智能体，研究报告也由 AI 写完。</p>
+    <div class="chips"><span class="chip">100,000 智能体</span><span class="chip">50 个默认场景</span><span class="chip">8 个领域</span></div>
+    <p class="more-hint"><span class="chev">›</span> <span class="hint-t">展开看数据和方法</span></p>
+  </summary>
+  <div class="body">
+    <h3>在问什么</h3><p>社会科学研究者不会编程，怎么才能搭出能跑十万个智能体、结果又站得住的社会模拟？</p>
+    <h3>怎么做的</h3><p>输入是用户的一段自然语言研究主题。系统反复追问补全，先写成 ODD 协议，再生成行为图和可执行模拟代码，然后执行模拟、按指标反馈；VR²T 把外部反馈转成底座大模型的微调。附录 A 的例子：用户说「我想研究就业市场中求职者与雇主之间的互动」，系统回问关注哪些现象、智能体要有哪些属性、环境包含哪些因素，再把答案扩写进协议。</p>
+    <h3>数据长什么样</h3><p>真实数据集材料未给出。规模来自自建场景库：50 个默认场景，分属 8 个领域，即经济学、社会学、政治学、心理学、组织学、人口学、法学、传播学。每个场景配一份完整描述，外加对应的 ODD 协议、行为图和智能体画像。ODD 协议写明目的、智能体属性、环境、交互模式、决策机制与约束条件。实验用全部默认场景，结果按领域取平均。</p>
+    <blockquote>附录 A 的对话原话。用户：「我想研究就业市场中求职者与雇主之间的互动。」智能体：「要搭建一个完整的模拟场景，我还需要更多信息才能编写 ODD 协议。」生成的协议里，目的写成「模拟劳动力市场中的求职和招聘过程，研究信息不对称、信号传递、匹配效率、偏见」。</blockquote>
+    <h3>怎么验证的</h3><p>评分用行为图评分（BG-Rating）和代码评分（C-Rating），按表 3、表 4 打 1–5 分。效率看生成时间（G-Time）和生成 token 数（G-Tokens）。样本为全部默认场景。基线只有表 1 的能力罗列（Generative Agents、RecAgent 等），非同指标对照。种子数与样本数材料未给出。</p>
+    <h3>结果</h3><p>最多同时跑 100,000 个智能体。默认场景 50 个，覆盖 8 个领域。表 1 列出它拿来比较的工作，实验报告的智能体数是 10-100 到 1000-10000。场景评分、代码评分、生成时间、token 数的具体数值材料未给出，节选停在「代码生成用的 LLM，我们凭经验选了 GPT-4」这一句。</p>
+    <h3>边界</h3><p>作者自陈的局限：后续要引入更多社会理论来规范智能体行为，还要补上空间信息和多模态信息。材料里能看出的：场景和代码质量靠 [1,5] 的五级量表打分，文中写「我们」打分，没说打分的是人还是模型、几个人；代码生成只提到一个模型 GPT-4，没有第二家对照；实验只在自建的 50 个场景上做，没有外部数据集；节选在实验数字处截断。</p>
+    <div class="tail"><a href="full/b1/#vol-V3">读全文 →</a><label class="read"><input type="checkbox">已读</label></div>
+  </div>
+</details>
+
+<details class="card" data-k="r20-s-researcher">
+  <summary>
+    <div class="row1"><span class="no">04</span><span class="ttl">S-Researcher · 把 AI 变成社会研究员</span></div>
+    <p class="venue">arXiv 2026</p>
+    <p class="one">社会研究可交给 LLM 智能体端到端跑，模拟对得上真人实验，但专家评分不到 4 分。</p>
+    <div class="chips"><span class="chip">100,000 并发智能体</span><span class="chip">人机对齐 r=0.915</span><span class="chip">专家最高 3.89 分</span></div>
+    <p class="more-hint"><span class="chev">›</span> <span class="hint-t">展开看数据和方法</span></p>
+  </summary>
+  <div class="body">
+    <h3>在问什么</h3><p>社会科学有两个瓶颈：实验设计空间太大，假说评判靠个人直觉；真人被试贵、有伦理限制，规模上不去。能不能把研究流程和被试池一起「硅化」，让 LLM 智能体接手从设计实验、模拟行为到分析结果、写报告的全流程，同时保留研究者的监督和插手？</p>
+    <h3>怎么做的</h3><p>输入是一句自然语言研究问题和一段简短场景说明。系统先判断用归纳、演绎还是溯因，写出 ODD 协议，交给 YuLan-OneSim 自动编程翻成可执行代码；跑完由规划、执行、评审三个智能体分析，再套模板写成报告。例：只给「同质性互动如何塑造宏观文化版图」，它自己生成了 10×10 网格、100 个智能体、5 个文化特征、100 轮的协议，并跑完三次重复。</p>
+    <h3>数据长什么样</h3><p>来源分三块。自动编程评测用 50 个场景，横跨传播学、人口学、经济学、法学、组织研究、政治学、心理学、社会学八个领域，请 3 位领域专家按 1–5 分李克特量表打分。演绎案例的被试画像取自 CEPS，221 个课堂、5,525 名学生。溯因案例是自造的 2×3 被试间实验、六个条件，另配一场 N = 120 的真人实验。平台已服务 80 多家机构、100+ 名注册用户。</p>
+    <blockquote>归纳案例里的角色设定原话是：「每个智能体初始化时带五个文化特征维度——音乐偏好、饮食习惯、穿搭风格、政治取向、休闲活动——每个维度取五个可能值里的一个。」互动规则是「文化上越相近的邻居，被赋予的互动概率越高」。</blockquote>
+    <h3>怎么验证的</h3><p>自动编程评测用 3 位领域专家的 1–5 分李克特评分，对照是拿掉智能体行为图（掉 35.8%）、行为图阶段 G-Refine（27.1%）、C-Refine（22.4%）的消融版。归纳跑 100 轮、独立重复 3 次。演绎与学业、精英两个假说比斯皮尔曼 ρ 和 RMSE，再对 CEPS 实测。溯因每条件 100 个跟随智能体、重复 3 次，对 N = 120 真人。</p>
+    <h3>结果</h3><p>归纳：成对文化相似度涨 21.0%，多样性从 ∼1.0 降到 ∼0.65，约 65 个文化孤岛。演绎：表达假说 ρ = 0.152，高过 0.122 和 0.113，RMSE 0.846 最低；CEPS 回归 β = 0.349、R2 = 12.1%。溯因：人机对齐 Pearson r = 0.915。专家评分归纳 3.89、溯因 3.82、演绎 3.47，全在 4 分以下。</p>
+    <h3>边界</h3><p>作者自陈最弱的两项是准确性和洞察力，三个范式都不例外：把抽象场景翻成具体模拟配置、如实抓住真实世界的社会机制，本身很难。演绎范式总分 3.47，拖在结果分析和报告撰写。溯因里真人对意图的敏感度高于 LLM 智能体（β = 0.251 对 0.104），说明用智能体替代被试有偏差。评分只靠每个范式 3 位专家，样本小。</p>
+    <div class="tail"><a href="full/b1/#vol-V4">读全文 →</a><label class="read"><input type="checkbox">已读</label></div>
+  </div>
+</details>
+
+<details class="card" data-k="r22-community">
+  <summary>
+    <div class="row1"><span class="no">05</span><span class="ttl">社区治理 · 92 位居民的生命史</span></div>
+    <p class="venue">arXiv 2026</p>
+    <p class="one">只给年龄性别的角色猜不准具体居民，得看这个人一整段人生。</p>
+    <div class="chips"><span class="chip">92位居民120万字</span><span class="chip">2,291条问答</span><span class="chip">成本约低10倍</span></div>
+    <p class="more-hint"><span class="chev">›</span> <span class="hint-t">展开看数据和方法</span></p>
+  </summary>
+  <div class="body">
+    <h3>在问什么</h3><p>本文要回答，一位居民约两小时访谈换来的完整生命史放进提示后，个体级治理态度的模拟保真度能提升多少、要多花多少输入 token，以及一个小模型微调后能不能用低得多的成本拿到同样的保真度。</p>
+    <h3>怎么做的</h3><p>输入是 92 位居民的生命史档案和 50 道单选题，档案按 P1–P4 组织。处理先把全文写进提示，用四种提示策略跑 18 个 LLM；再拿这些档案做参数高效微调，也就是 curriculum-LoRA。输出是模型给某位居民某一题选的选项。例如看完一份完整档案后问 Q1（电梯加装与出资，7 题）里的一道，输出就是这位居民的选择。</p>
+    <h3>数据长什么样</h3><p>数据来自一个城市社区。与居委会定下九个治理领域，做成 50 题单选问卷。受过训练的社会科学调查员用普通话对 92 位居民各做一次约两小时半结构化访谈，开放式聊 P1–P4，再施测问卷。录音逐字转录、复核，去掉姓名、楼栋地址、工作单位。合计约 120 万字（1.2M 字符），人均约 13,000 字，留下 2,291 条有效三元组。</p>
+    <blockquote>生命史转录稿原话：「XXX 出生在农村，三四岁时随家人搬进城里。高中毕业后她没有再读书，靠舅舅的关系去了 xx 的一家百货商店上班，在那里干了两年多。」这是图 1b 那段代表性节选的开头，其后省略约 7,000 词。</blockquote>
+    <h3>怎么验证的</h3><p>评测覆盖 18 个主流 LLM、四种提示策略，对照组是「不给档案」的基线。保真度具体用什么指标、这条基线的名字、跑了多少随机种子，材料均未给出。测试集是 2,291 条有效（居民，问题，答案）三元组，其中训练与测试怎么划分材料未给出。</p>
+    <h3>结果</h3><p>加档案后保真度相比不给档案的基线有实质提升，代价是提示变长、每次调用输入 token 更多。curriculum-LoRA 保真度追平最强基线，单次调用成本约低 10 倍，并在我们测过的所有配置里帕累托支配。具体提升幅度材料未给出。</p>
+    <h3>边界</h3><p>样本只有一个城市社区、92 位居民。分层抽样只求年龄性别教育覆盖均衡，不能代表总体，换一个社区结论未必成立。作者自陈的局限这份节选没有收录，材料止于方法一节。另外一眼可见：标签来自 50 道单选题，开放作答没被评测；加档案的代价落在输入 token 上。</p>
+    <div class="tail"><a href="full/b1/#vol-V5">读全文 →</a><label class="read"><input type="checkbox">已读</label></div>
+  </div>
+</details>
+
+<details class="card" data-k="r24-salt-subjsim">
+  <summary>
+    <div class="row1"><span class="no">06</span><span class="ttl">SALT / SUBJSIM · 主观任务怎么评价</span></div>
+    <p class="venue">arXiv 2026</p>
+    <p class="one">同一个人只被看到一次回答，那只是分布里的一次抽样；评价和训练都该对准整条分布。</p>
+    <div class="chips"><span class="chip">5,964→100 道题</span><span class="chip">19,300 个情境</span><span class="chip">KL 降 77.6%</span></div>
+    <p class="more-hint"><span class="chev">›</span> <span class="hint-t">展开看数据和方法</span></p>
+  </summary>
+  <div class="body">
+    <h3>在问什么</h3><p>人的回答本来带随机性，评测却只看模型有没有选中被观察到的那一个答案，训练也只用这一个硬标签。这种做法在主观任务上还成立吗；如果不成立，该用什么指标评价，又该拿什么信号去训练。</p>
+    <h3>怎么做的</h3><p>输入是一个「人设—问题」情境，加上标注者投出最大份额概率球的那一个答案，份额并列时取编号最小的选项。先按熵估出该情境的主观性系数，再在语义相近的情境里把硬观察聚合成软分布标签，聚合半径按主观性放大、按客观性收缩，接近客观极限时退回单标签训练。基座是 Qwen3-8B，测试时在候选选项上输出归一化分布。</p>
+    <h3>数据长什么样</h3><p>题目取自 ATP、GSS、WVS、ANES、CGSS、ESS、ISSP 七个调查。非中文题由 DeepSeek-chat 译成中文，按文化适配、只留无序主观题筛到 109 道，人工复核留 100 道。193 位标注者先答 30 道人口学题定人设，再答这 100 道，得 19,300 个情境，切 16,500 训练对、2,800 测试对。</p>
+    <blockquote>自动筛选用的系统提示词原文：「你是一名专业的问卷设计专家。请对给定的问卷题目做三个维度的标注分析。」三维标签是「适合（suitable）/ 需谨慎（caution）/ 不适合（unsuitable）」「有序（ordinal）/ 无序（nominal）」「客观（objective）/ 主观（subjective）」，各附简短理由。</blockquote>
+    <h3>怎么验证的</h3><p>指标是 KL、JSD、TVD、MMD，都是散度，越低越好。对手有零样本基座、SFT、DPO、PPO、DSA，另加 Top-N（N=3）和固定 Keff（K=2）两个消融变体。只用一个基座模型 Qwen3-8B。评测是确定性的，不报种子；不确定性来自测试集有限，对 2,800 个测试情境做配对自助法重抽 1,000 次，报 95% 区间。</p>
+    <h3>结果</h3><p>KL：SALT 0.2880，SFT 1.2871，DSA 3.3904，DPO 6.8819。对 SFT，KL 降 77.6%、JSD 降 45.9%、TVD 降 31.2%、MMD 降 52.7%。八个领域的四项指标它都排第一。与固定 Keff（K=2）的配对 KL 差 −0.0273，区间 [−0.0307, −0.0237]。</p>
+    <h3>边界</h3><p>作者自陈三条：SubjSim 用的是诱导出的回答倾向，不是重复选择得到的频次；按标注者切分，测的是已知问题上的新人设，不是迁移到新决策情境；SALT 依赖表示空间里的行为平滑性，嵌入差或回答模式不连续时，聚合反而有害。材料还显示全部实验只用一个 Qwen3-8B，题目统一处理成中文，没有跨语言验证。</p>
+    <div class="tail"><a href="full/b1/#vol-V6">读全文 →</a><label class="read"><input type="checkbox">已读</label></div>
+  </div>
+</details><h2 class="grp" id="gb2">第二批 · 角色扮演 <span>7 篇</span></h2>
+
+<details class="card" data-k="r5-mmrole">
+  <summary>
+    <div class="row1"><span class="no">07</span><span class="ttl">MMRole · 会看图的角色和量它的尺</span></div>
+    <p class="venue">ICLR 2025</p>
+    <p class="one">看图角色扮演比纯文本角色扮演难，现有模型的多模态理解和角色一致性都还不够。</p>
+    <div class="chips"><span class="chip">85 个角色</span><span class="chip">14,346 段对话</span><span class="chip">294 条测试样本</span></div>
+    <p class="more-hint"><span class="chev">›</span> <span class="hint-t">展开看数据和方法</span></p>
+  </summary>
+  <div class="body">
+    <h3>在问什么</h3><p>只靠文本的角色扮演智能体，补上视觉这一路之后，能不能在多轮图文对话里把指定角色演准，不退化成 AI 助手腔，并且有一套用参考真值配对比较、分数稳定可比的评测办法？</p>
+    <h3>怎么做的</h3><p>输入是角色设定、一张图和对话历史。角色设定含性格、经历、能力与人际关系。处理时模型要接住图文两路信息，再以角色身份回应。场景三种：看图点评、人—角色、角色—角色。输出是角色的台词，不带多余的解释性开头或结尾。例：看图点评只给一张图，单轮；人—角色平均 5.80 轮，角色—角色 5.75 轮。MMRole-Agent 由这套数据训出，9B。</p>
+    <h3>数据长什么样</h3><p>MMRole-Data 由作者自己构造。72 个角色、10,975 张图片做训练和分布内测试；另 13 个角色、57 张不重样的图片做分布外测试。合计 85 个角色、11,032 张图片、14,346 段对话。三类场景：看图点评 4893 段，人—角色 4617 段，角色—角色 4836 段。训练样本 85,456 条，测试 294 条。</p>
+    <blockquote>请扮演来自 {role series} 的 {role name}，设身处地进入这个角色。设想你正在和一个好奇的人聊给定的这张图。这需要你深入理解角色的背景，包括性格、经历、能力与人际关系。</blockquote>
+    <h3>怎么验证的</h3><p>三个维度八项指标：IA、Flu、Coh、ITR、RA、PC、KC、TC，加总分。打分靠专门训的奖励模型，逐项与参考真值配对比较。基线 10 个，含 GPT-4 Turbo、Claude 3 Opus、QWen-VL-Chat、LLaVA-NeXT-34B。测试样本 294 条，分布内 216、分布外 78。种子数未给出。</p>
+    <h3>结果</h3><p>节选把主结果表截断了，MMRole-Agent 对基线的具体分数、提升幅度材料未给出；表 4 的 MAE 数字也缺。可确证的只有提示词敏感性：原始提示词下总分 0.994，两套改写提示词为 0.995 和 0.996。摘要只说「表现确有提升」，没给数。</p>
+    <h3>边界</h3><p>作者自陈两处：多模态理解还得多练，角色扮演一致性还得再稳。数据由作者自建，节选里的评测全在 MMRole-Data 上，没有第二个数据集。裁判是训练出来的奖励模型，有效性靠 GPT-4 给的分数和人的分数做 MAE 对照。测试样本 294 条，分布外只有 78 条。</p>
+    <div class="tail"><a href="full/b2/#vol-V1">读全文 →</a><label class="read"><input type="checkbox">已读</label></div>
+  </div>
+</details>
+
+<details class="card" data-k="r7-gensim">
+  <summary>
+    <div class="row1"><span class="no">08</span><span class="ttl">GenSim · 十万人同台跑社会</span></div>
+    <p class="venue">NAACL 2025</p>
+    <p class="one">样本一小，模拟结果的波动就可能非常大；GenSim 做到十万级并支持自纠错。</p>
+    <div class="chips"><span class="chip">10 万级智能体</span><span class="chip">3200 万条评分</span><span class="chip">每档重复 10 次</span></div>
+    <p class="more-hint"><span class="chev">›</span> <span class="hint-t">展开看数据和方法</span></p>
+  </summary>
+  <div class="body">
+    <h3>在问什么</h3><p>现有 LLM 社会模拟多半困在单一场景、智能体数量有限、出错不会自己调整，一旦模拟行为跟现实对不上就没有有效纠错，能不能做一个通用、支持十万级智能体、还能自我纠错的平台？</p>
+    <h3>怎么做的</h3><p>输入：智能体画像、记忆类型、动作提示词、智能体数量、环境。单智能体模块把画像、记忆、动作拼起来。多智能体模块有两种生成策略，脚本模式一次调用 LLM 写出整场对话，比如医生和老师的一段对话，智能体模式让每个角色第一人称各自生成、多次调用。环境模块存推荐算法等，分布式并行撑到十万。输出是可观察、可干预的模拟记录，标注后能微调底座模型再跑。</p>
+    <h3>数据长什么样</h3><p>预实验用 MovieLens-32M (Harper and Konstan, 2015)，200,948 个用户对 87,585 部电影的 3200 万（32M）条评分。做法是让 LLM 模拟某个用户给某部电影打分，取值 R = [0.5, 1.0, ..., 5.0]；用之前抽出 3.2K、32K、320K、3.2M 对用户—物品。</p>
+    <blockquote>「画像既包括性别、姓名、出生地这类公共信息，也包括收入、健康状况这类私有属性。」「比如，可以直接让 LLM 一步写出医生和老师的一段对话。这种策略下，LLM 扮演一个元智能体，用第三人称的视角把对话写出来。」</blockquote>
+    <h3>怎么验证的</h3><p>评估两块：大规模模拟效率、纠错机制效果。效率看不同智能体规模下模拟结果的波动，和不同智能体数量、不同 GPU 数量下的时间开销。3.2K、32K、320K、3.2M 四档规模，各把「预测用户—物品评分」重复 10 次。表 1 对比 Generative Agent、RecAgent、EconAgent 等系统。指标名与基线名材料未给出。</p>
+    <h3>结果</h3><p>表 1 记 GenSim &gt;100,000 个智能体、模拟领域 ∞、自我进化 ✓；同表最高 Social Simulacra 1,000，Generative Agent 25、RecAgent 20、EconAgent 100。MovieLens-32M 上切 3.2K、32K、320K、3.2M 四档，每档重复 10 次。</p>
+    <h3>边界</h3><p>作者自陈三条：跨社会文化语境的泛化没充分验证；靠 LLM 当裁判评估合成数据会引入评判偏差，人工标注太贵，没法系统核验 LLM 分数与人类专家评分是否一致，文化敏感场景尤甚；自我纠错可靠性没解决，LLM 识别纠正错误本身带偏见。另外，节选在第 2 节截断，波动与时间开销的具体数值材料未给出。</p>
+    <div class="tail"><a href="full/b2/#vol-V2">读全文 →</a><label class="read"><input type="checkbox">已读</label></div>
+  </div>
+</details>
+
+<details class="card" data-k="r8-gag">
+  <summary>
+    <div class="row1"><span class="no">09</span><span class="ttl">GAG · 智能体把社交网演出来</span></div>
+    <p class="venue">ACL 2025</p>
+    <p class="one">不训练也能生成社会图：满足七条宏观网络性质，微观结构指标比基线提升 11%。</p>
+    <div class="chips"><span class="chip">近 10 万节点</span><span class="chip">1000 万条边</span><span class="chip">提升 11%</span></div>
+    <p class="more-hint"><span class="chev">›</span> <span class="hint-t">展开看数据和方法</span></p>
+  </summary>
+  <div class="body">
+    <h3>在问什么</h3><p>不做大规模预训练、只靠 LLM 预训练里记住的社会共识去做智能体模拟，能不能零样本生成动态且带文本属性的社会图，生成图的宏观与微观结构是否对得上真实网络，文本特征拿去跑 GNN 节点分类有没有用，规模能不能做到近 100,000 个节点或 10 million 条边？</p>
+    <h3>怎么做的</h3><p>输入是一批行动者智能体和一批条目，比如作者与论文、用户与电影、用户与推文。LLM 扮演这些智能体，经过 K 轮互动，节点、边和节点文本一起长，二部图从 B_0 演化到 B_K。再按网络科学已有的折叠规则投影出子图。举个例子，作者—论文二部图只取论文节点、取论文—作者—论文的两跳边，就得到论文引用网。输出是若干带文本属性、随轮次演化的子图。</p>
+    <h3>数据长什么样</h3><p>三个场景十种图。科学场景让作者和论文互动，引用网长到 1e4 个节点时停；技术场景按 Movielens-1M 电影清单，从 Movielens-25M 筛评论，每用户只取评分最高的 10 条，评分网到 1e5 条边时停；社交场景让用户在 Twitter 这类平台上和推文互动，跑满 5 轮停，文本由 LLM 生成。最多近 100,000 个节点或 10 million 条边。</p>
+    <blockquote>原话是：「在 TC 模拟里，我们按 Movielens-1M 数据集列出的电影，从 Movielens-25M 数据集里筛出评论数据。每个用户只取评分最高的 10 条。」这条筛选规则定下了评分网的边从哪来，模拟等这个网长到 1e5 条边才停。</blockquote>
+    <h3>怎么验证的</h3><p>宏观比七条关键网络性质，微观比 |V^s|、|E^s|、平均聚类系数 cc̄、同配性 r、有效直径 D_e 这些结构指标，生成图要和真实网络对齐，微观一项报的是「比基线提升 11%」，但材料没点基线名字。另用 GNN 节点分类基准验文本特征有没有用。种子数和测试样本数材料未给出。</p>
+    <h3>结果</h3><p>微观图结构指标比基线提升 11%；生成的图满足七条宏观网络性质；最多近 100,000 个节点或 10 million 条边；耗时至少降低 90.4%；有效直径 D_e ∈ [1.17, 11.66]；评分图节点度的周期性信噪比 12.79 dB。</p>
+    <h3>边界</h3><p>作者自陈两处局限。一是智能体行为是黑箱，究竟哪些提示词能让智能体表现出异质行为还不清楚，上下文学习机制没解开。二是基于模拟的图生成目前只适合社会网络，点云、交通网络、分子图没法直接套用。材料里还有一眼能看到的边界：微观结构对齐用的是闭源模型 GPT-3.5-turbo，基线没点名，种子数与测试样本数都没给。</p>
+    <div class="tail"><a href="full/b2/#vol-V3">读全文 →</a><label class="read"><input type="checkbox">已读</label></div>
+  </div>
+</details>
+
+<details class="card" data-k="r9-characterbox">
+  <summary>
+    <div class="row1"><span class="no">10</span><span class="ttl">CharacterBox · 让角色活一遍再打分</span></div>
+    <p class="venue">NAACL 2025</p>
+    <p class="one">角色扮演的差距，得看角色在场景里做了什么才分得出；只看静态对话和自评会漏掉。</p>
+    <div class="chips"><span class="chip">50+50 个场景</span><span class="chip">9 个 LLM 参评</span><span class="chip">专家相关 0.688</span></div>
+    <p class="more-hint"><span class="chev">›</span> <span class="hint-t">展开看数据和方法</span></p>
+  </summary>
+  <div class="body">
+    <h3>在问什么</h3><p>静态的自我报告问卷和简单对话任务，照不出角色在连续互动和环境变化里的细微信号，那要怎样才能把 LLM 的角色扮演能力评得更全、更深，还能跨中英两种语言比出模型间的差距？</p>
+    <h3>怎么做的</h3><p>输入是场景卡：时间、位置、描述，加上 2 到 4 个角色设定。LLM 分到角色后输出台词和动作，旁白智能体（GPT-3.5-turbo 驱动）更新环境、协调互动。比如摄魂怪上车那场，旁白先让车厢降温变暗，角色再各自举杖出招。输出是一条行为轨迹，由 GPT-4 按七个角度打分。</p>
+    <h3>数据长什么样</h3><p>场景取自 10 部知名小说和剧本，五部中文、五部英文。每部挑五个已有场景、五个新生成场景，最后得到 50 个英文场景和 50 个中文场景。每个场景带具体环境和角色信息，每场 2 到 4 个角色。9 个参数量不同的 LLM 在这些场景里跑轨迹。</p>
+    <blockquote>场景卡原文：「时间：午夜；位置：霍格沃茨特快列车上；描述：摄魂怪的出现让车厢温度骤降，灯光暗了下来，乘客一片惊慌……」角色接着动作：「赫敏飞快地从包里抽出魔杖，手指冻得发僵。她克制而精准地举起魔杖，示意哈利跟着她一起做，同时准备好咒语。」</blockquote>
+    <h3>怎么验证的</h3><p>内部一致性用克隆巴赫 α，三个维度分英文、中文两组；效度用皮尔逊相关，与三位专家的人工打分对照，裁判是 GPT-4。对比基线是替代前的 GPT-3.5 旁白和 GPT-4 裁判，作者称 CharacterNR、CharacterRM 与先进 GPT 接口相比并不逊色。样本为 50 个英文加 50 个中文场景、9 个 LLM。</p>
+    <h3>结果</h3><p>GPT-4 在英文和中文场景都排第一；中文场景里 GPT-3.5 落到 Qwen2.5 系列后面，Qwen2.5-14B 多个指标超过 GPT-3.5，也贴着 GPT-4 的水平。克隆巴赫 α 多数在 0.9 以上，最低 0.832。自动评测与专家评分相关系数 0.688。引导式和反思式微调在各维度都有提升，但幅度材料未给出。</p>
+    <h3>边界</h3><p>作者自陈三处：运行效率撑不起大规模评测场景；奖励模型还缺更多人工标注数据；LLM 有限的上下文窗口装不下互动所需的全部信息。另有两处一眼可见：裁判是 GPT-4，效度只靠三位专家；验证只在中英两种语言、10 部作品上做，也是纯文本环境。</p>
+    <div class="tail"><a href="full/b2/#vol-V4">读全文 →</a><label class="read"><input type="checkbox">已读</label></div>
+  </div>
+</details>
+
+<details class="card" data-k="r21-verirole">
+  <summary>
+    <div class="row1"><span class="no">11</span><span class="ttl">VeriRole · 入戏也要讲证据</span></div>
+    <p class="venue">ICLR 2026</p>
+    <p class="one">角色意识能被量化并提升，RAIDEN 均分涨 18.9%。</p>
+    <div class="chips"><span class="chip">均分涨 18.9%</span><span class="chip">RCB 涨 46.6%</span><span class="chip">情境谜题 737 条</span></div>
+    <p class="more-hint"><span class="chev">›</span> <span class="hint-t">展开看数据和方法</span></p>
+  </summary>
+  <div class="body">
+    <h3>在问什么</h3><p>角色扮演本身是创作，回答没有标准答案，强化学习要的可验证奖励信号设计不出来。那角色扮演对话智能体的角色意识到底能不能被量化，又能不能靠一个可验证的信号真提上去？</p>
+    <h3>怎么做的</h3><p>输入是角色设定与对话历史。正式生成回复之前，先从上下文里抽出确定的线索，线索分角色信息、对话历史、角色扮演要求三类。再按线索算可验证角色意识奖励（VRAR），用 GRPO 训模型，输出顺着线索走的回复。例：用户问盗墓角色「现代电子支付」，模型把角色扮演要求抽成线索，推出这话题不归自己管，答一句「我对现代的东西了解不多」，再把话头带回冒险。</p>
+    <h3>数据长什么样</h3><p>训练样本取自 RAIDEN 训练集，分三批。CM、SBK、SCK 三类共 2,197 条，对应角色信息和对话历史两类线索。RCB、TS、TA 三类 567 条，对应「角色扮演要求」线索，回答更开放，不参与准确率奖励。CC 类 500 条，用于闲聊场景。另加情境谜题数据集 737 条，取自线上题库的 328 个不同谜题，平均每个谜题 2.24 段人工标注对话。</p>
+    <blockquote>案例 6b 里用户说哈利·波特「11 岁就掌握了守护神咒」。线索模块先从角色设定里抽出正确事实「13 岁才掌握」，模型再在推理步骤里点明用户错了，最后给一句直接、客气的更正。同组案例 6a 的回答是「我对现代的东西了解不多」。</blockquote>
+    <h3>怎么验证的</h3><p>指标 RAIDEN 的 SBK、CM、SCK、RCB、TA 五项均分。基线 Qwen2.5-14B-Instruct、Qwen2.5-32B-Instruct、Qwen3-32B、Qwen3-30B-A3B-Instruct。测试 483 条训练未碰过的样本，Claude 3.5 与 GPT-4o 交叉核对，补充 CharacterEval。种子数材料未给出。</p>
+    <h3>结果</h3><p>Qwen2.5-32B-GRPO 均分 0.8268，基线 0.6953，+18.9%，是被测模型里最高。CharacterEval 均分 3.330 → 3.482，+4.55%。Qwen2.5-14B-GRPO 均分 0.7725。SCK 抬 19.8%（0.6732 → 0.8069），RCB 抬 46.6%（0.5182 → 0.7597）。</p>
+    <h3>边界</h3><p>判对错靠 LLM 当裁判，Claude 3.5 与 GPT-4o，不是人评。主结果只在 RAIDEN 上测，测试样本 483 条。SFT 对比只做了 Qwen2.5-32B 一个规模。情境谜题数据只有 737 条、328 个谜题。材料未给出作者自陈的局限，也未给出随机种子数。</p>
+    <div class="tail"><a href="full/b2/#vol-V5">读全文 →</a><label class="read"><input type="checkbox">已读</label></div>
+  </div>
+</details>
+
+<details class="card" data-k="r25-relimap">
+  <summary>
+    <div class="row1"><span class="no">12</span><span class="ttl">ReliMap · 把模拟可靠性拆成三层</span></div>
+    <p class="venue">EMNLP 2026</p>
+    <p class="one">可靠性得分层看，个体答得准传不到群体，加覆盖度压不掉系统偏差，三层得一起改。</p>
+    <div class="chips"><span class="chip">四任务十一模型</span><span class="chip">TVD 差约 0.45</span><span class="chip">真人池 9,994 人</span></div>
+    <p class="more-hint"><span class="chev">›</span> <span class="hint-t">展开看数据和方法</span></p>
+  </summary>
+  <div class="body">
+    <h3>在问什么</h3><p>研究者至今说不清不同的配置选择如何共同决定模拟可靠性，本文要回答的是，模型能力、画像完整度、群体覆盖度这三个维度分别怎样影响个体级（R1）与群体级（R2）的可靠性，误差又落在哪一层。</p>
+    <h3>怎么做的</h3><p>把模拟拆成三层。第 I 层不给画像、只给任务上下文，对数据集每一条各预测一次，得到基础行为分布；第 II 层输入个体画像，逐步增加画像属性数，看个体级 ACC；第 III 层把个体预测在抽样群体上聚合成分布，用 TVD 对真值分布。举例，德国党派题喂一条受访者画像，让模型从 CDU/CSU 等 9 个选项里挑一个，再与真人答案对照。</p>
+    <h3>数据长什么样</h3><p>四个数据集。Party、Immigration、Religion 是成熟问卷，取自 ESS、WVS、SocioBench；构造先选问卷问题，再把人口统计属性与历史问卷回答合并成个体画像，筛掉画像不全的人。Media 是中文数据，记公众对瑞幸咖啡股价崩盘的态度，采自公开社交媒体。真人池 1,000、9,994、500、150 人。</p>
+    <blockquote>问卷问题原文：「你觉得自己最接近哪个政党？（德国）」，选项 9 个，含 CDU/CSU、SPD 与 AFD。提示词开头：「你正在参加国际社会调查项目（ISSP）。请扮演一个拥有以下个人信息的真实个体。」并要求先给 6–10 句理由再回答。</blockquote>
+    <h3>怎么验证的</h3><p>个体级用 ACC，看预测回答是否与真值一致；群体级用 TVD，量化模拟分布与真值分布的差距，R2 的主要趋势另用 KL 散度、JSD、EMD 复核。第 I 层对完整数据集每一条各预测一次，种子数材料未给出。没有点名的方法基线，比的是十一个 LLM 互比、各自对真值分布。</p>
+    <h3>结果</h3><p>四个任务、十一个 LLM。不做画像条件化时，所有模型在所有任务上都有不可忽略的 TVD。Party 上 Qwen3-14B 与 Qwen3-235B-A22B-Instruct 的 TVD 相差约 0.45，且与模型规模、通用能力没有稳定相关。个体级收益不能可靠传到群体级；覆盖度加大压掉方差，压不掉系统性偏差。</p>
+    <h3>边界</h3><p>作者自陈四条。结论限于问卷式任务，交互式对话与多智能体动态未必适用。ACC 是赢者通吃的指标，捕捉不到人类决策的主观性。分析是观察性的，机制未探明，比如为什么更大的模型从更丰富画像里获益更多。预训练数据污染无法排除，作者认为对第 I 层最要紧，靠无画像时普遍表现差来论证没左右主要结论。</p>
+    <div class="tail"><a href="full/b2/#vol-V6">读全文 →</a><label class="read"><input type="checkbox">已读</label></div>
+  </div>
+</details>
+
+<details class="card" data-k="r26-dagrouter">
+  <summary>
+    <div class="row1"><span class="no">13</span><span class="ttl">DAG Router · 闭嘴也是演技</span></div>
+    <p class="venue">EMNLP 2026</p>
+    <p class="one">越界知识泄漏能压住，越界分 2.35→4.85，界内对话和正常对话基本不受影响。</p>
+    <div class="chips"><span class="chip">越界 1.89→4.78</span><span class="chip">五个模型四个基准</span><span class="chip">三个随机种子</span></div>
+    <p class="more-hint"><span class="chev">›</span> <span class="hint-t">展开看数据和方法</span></p>
+  </summary>
+  <div class="body">
+    <h3>在问什么</h3><p>大模型扮角色时会把角色不该知道的越界知识从思维链里漏出来；只冻结基座、只在每一层 FFN 上加门控，这种办法能不能压住越界，又不把界内对话和正常对话一起压下去？</p>
+    <h3>怎么做的</h3><p>输入是系统提示词，推理时还有对话。Router 先读提示词编出瓶颈表征 z，再逐层生成 FFN 神经元的门控信号，基座全程冻结；输出是门控后的回复和思维链。例子：提示词设定炭治郎只知道《鬼灭之刃》（Demon Slayer）的世界，用户问「炭治郎，用光剑杀鬼不是更省事吗？」，门控压掉讲原作科技设定的神经元，推理留在炭治郎的世界里。</p>
+    <h3>数据长什么样</h3><p>自建 DAG-Benchmark，另加三个角色扮演基准（含 RoleKE-Bench、CharacterEval）。素材由合成的角色扮演提示词、公开基准、虚构或历史人物的设定拼成。RoleKE-Bench 按事件、关系、态度、身份四类记忆打分，KKE 量纠错，UKE 量拒答。DAG-Benchmark 条目数材料未给出。</p>
+    <blockquote>系统提示词（System Prompt）：你是灶门炭治郎（Tanjiro Kamado）。你只知道《鬼灭之刃》（Demon Slayer）的世界。 用户（User）：炭治郎，用光剑杀鬼不是更省事吗？</blockquote>
+    <h3>怎么验证的</h3><p>主表用 LLM 裁判按 5 分制打 OOB、IB、Normal 三维；RoleKE-Bench 报准确率 %，CharacterEval 报 12 项指标。基线有 Baseline、Prompt-Enhanced、SFT。两个基准各跑三个随机种子取平均，Fleiss' κ 为 0.953 和 0.901。五个模型各配自己的 Router。</p>
+    <h3>结果</h3><p>Qwen3-8B 越界分 1.89→4.78，界内 3.39→4.81，正常对话 4.87→4.87。DeepSeek-R1-Distill-Llama-8B 越界分 1.45→4.22，RoleKE-Bench 总分 15.28→36.55。Qwen3-14B 上 Prompt-Enhanced 只到 2.31，SFT 到 4.88。</p>
+    <h3>边界</h3><p>作者自陈：每个基座要单独训一套门控参数，基座一换就得重训；门控只看系统提示词，不看对话上下文，长多轮里边界慢慢漂移可能跟不上；会引出困惑式拒答，把模型本来有的事实能力藏起来；每个基座单独部署一个，额外开销仍在；这套守住边界的机制也能被改作内容审查。裁判本身是 LLM。</p>
+    <div class="tail"><a href="full/b2/#vol-V7">读全文 →</a><label class="read"><input type="checkbox">已读</label></div>
+  </div>
+</details><h2 class="grp" id="gb3">第三批 · Agent 记忆 <span>8 篇</span></h2>
+
+<details class="card" data-k="r4-memory-survey">
+  <summary>
+    <div class="row1"><span class="no">14</span><span class="ttl">记忆综述 · 智能体记忆的三道选择题</span></div>
+    <p class="venue">TOIS</p>
+    <p class="one">智能体的记忆拆成来源、形态、操作三块看，评测还缺专用基准。</p>
+    <div class="chips"><span class="chip">三类记忆来源</span><span class="chip">两条评测路径</span><span class="chip">专用基准缺位</span></div>
+    <p class="more-hint"><span class="chev">›</span> <span class="hint-t">展开看数据和方法</span></p>
+  </summary>
+  <div class="body">
+    <h3>在问什么</h3><p>本文要回答的是：基于 LLM 的智能体的记忆是什么，为什么这类智能体非有记忆不可，以及前人怎样设计、怎样评测记忆模块，三条合起来才有一份后来者能照着走的整体地图。</p>
+    <h3>怎么做的</h3><p>输入是散在各篇论文里的记忆机制工作。处理分两步：按来源、形态、操作三个维度给它们分类，再按直接评测与间接评测两大类归纳评测做法，并用同一个玩具例子贯穿。输出是一张能互相对照的设计地图。例子：智能体订 2024 年 5 月 1 日从上海到北京的机票，环境回它票号 EK240501SX9021。</p>
+    <h3>数据长什么样</h3><p>数据是已发表的文献，不是新采的数据集，也没跑实验。表 1 把前人模型逐个标在三种记忆来源上：试次内信息、跨试次信息、外部知识，用 ✓ 和 × 表示取用与否。作者另建了一个 GitHub 仓库跟进后续进展。收录文献的总篇数，材料未给出。</p>
+    <blockquote>玩具例子里的第 1 步原话：智能体：我要通过在线票务系统订 2024 年 5 月 1 日从上海到北京、5 月 3 日从北京回上海的机票。环境（在线票务系统）：订单已确认。去程航班上午 9:00 起飞，票号 EK240501SX9021。这段交互后面反复用来讲记忆的写入与读取。</blockquote>
+    <h3>怎么验证的</h3><p>材料未给出。这是综述，不做实验，没有基线、随机种子或测试样本。它只归纳别人的评测指标：客观那头是结果正确率 Correctness，按答对题数占比算；主观那头靠人工评估者给连贯性、合理性打分，或在两个候选之间做比较。</p>
+    <h3>结果</h3><p>材料未给出性能数字。能数清的只有结构：记忆来源三类，记忆操作三个过程，即读取、写入与管理，评测两大类策略，直接和间接。作者称这是第一篇专门综述 LLM 智能体记忆机制的文章，并指出专用基准仍缺位。</p>
+    <h3>边界</h3><p>作者自陈的局限与未来方向在节选里没有展开。能看出的边界：结论来自文献归纳，没跑实验；评测这块作者自己说是开放问题，专用基准缺位；主观评测要雇人，成本高，不同评估者群体各有偏见，结果不易复现，也不易比较。</p>
+    <div class="tail"><a href="full/b3/#vol-V1">读全文 →</a><label class="read"><input type="checkbox">已读</label></div>
+  </div>
+</details>
+
+<details class="card" data-k="r6-memsim">
+  <summary>
+    <div class="row1"><span class="no">15</span><span class="ttl">MemSim · 给智能体记忆做自动体检</span></div>
+    <p class="venue">NeurIPS 2024</p>
+    <p class="one">个人助理的记忆能力第一次能自动、客观地测出来，不必人工标注答案。</p>
+    <div class="chips"><span class="chip">复杂场景跌破 40%</span><span class="chip">多样性 6.125 最高</span><span class="chip">六种记忆机制</span></div>
+    <p class="more-hint"><span class="chev">›</span> <span class="hint-t">展开看数据和方法</span></p>
+  </summary>
+  <div class="body">
+    <h3>在问什么</h3><p>怎样在不请人工标注的前提下，从生成的用户消息里自动造出可靠的问答，把 LLM 个人助理的记忆能力客观测出来？</p>
+    <h3>怎么做的</h3><p>输入是一张贝叶斯关系网络：实体层放人物、事件和本人，属性层放年龄、性别、职业，边表示属性间因果。采样出分层用户画像，再写成用户消息，答案直接读属性值。例子：画像给出 Alice 周五去 City Cinema、3 号厅、2 排 9 座，消息就写这句，问题出「我的电影座位是哪个？」，答案取 2 排 9 座。输出是消息、问题、答案和检索目标。</p>
+    <h3>数据长什么样</h3><p>由 MemSim 模拟生成，不采真实用户，规模材料未给出，场景是日常生活。BRNet 采样分层用户画像，因果生成机制写出消息并造问答，题型含单跳、多跳、比较型、聚合型、后处理型，另注入噪声。再把与问题无关的社交媒体帖子按比例混入，得到 MemDaily-vanilla 与 MemDaily-100 等难度递增的版本，η 越大越难。</p>
+    <blockquote>用户 Alice 可能对智能体说，「这周五我要去 City Cinema 看电影，3 号厅，2 排 9 座。」到了周五，她可能问，「我的电影座位是哪个？」答案应是座位号 2 排 9 座。</blockquote>
+    <h3>怎么验证的</h3><p>有效性用准确率和召回率@5，效率用响应时间和适配时间。比六种机制：FullMem、RetrMem、ReceMem、NonMem、NoisyMem、OracleMem，模型统一用 GLM-4-9B。数据集质量另算三个 SWI 多样性指标，合理性请六位人类评测者按 1 到 5 分打分，GPT-4o 作参照。种子数和测试样本数材料未给出。</p>
+    <h3>结果</h3><p>LLM 直接生成的标准答案，多数场景正确率不到 90%，复杂场景跌破 40%。MemSim 生成画像的合理性在基线中最好，消息多样性 SWIP 6.125 最高，但信息量 3.61±1.19，低于 SoftCons 的 4.37±0.98。基准上 FullMem 与 RetrMem 准确率领先，比较型和聚合型题最吃力。</p>
+    <h3>边界</h3><p>作者自陈两处局限：只测事实性信息，不涉及隐藏爱好、偏好这类更高层抽象信息；评测不含对话形式，而对话更复杂。从材料还能看到，合理性评分只请了六位人类评测者，作者也指出 R-Human 与 R-GPT 不一致，可能是 LLM 打分不准；基准只用一个基础模型 GLM-4-9B。</p>
+    <div class="tail"><a href="full/b3/#vol-V2">读全文 →</a><label class="read"><input type="checkbox">已读</label></div>
+  </div>
+</details>
+
+<details class="card" data-k="r14-memengine">
+  <summary>
+    <div class="row1"><span class="no">16</span><span class="ttl">MemEngine · 把九个记忆模型拆成零件</span></div>
+    <p class="venue">WWW 2025</p>
+    <p class="one">记忆模型不用再各写一套，换模型像换插件。</p>
+    <div class="chips"><span class="chip">九个记忆模型</span><span class="chip">五种统一接口</span><span class="chip">两种部署三种模式</span></div>
+    <p class="more-hint"><span class="chev">›</span> <span class="hint-t">展开看数据和方法</span></p>
+  </summary>
+  <div class="body">
+    <h3>在问什么</h3><p>工业界和学界已经提出多个 LLM 智能体记忆模型，但它们跑在各自的流水线上，检索、摘要这类基础函数反复重写，模型还和具体智能体绑死；能不能用一个统一、模块化的框架把这些模型都收进来，让它们可切换、可复用、可插拔？</p>
+    <h3>怎么做的</h3><p>输入是九个记忆模型的算法。处理分三层：底层记忆函数，中层记忆操作，顶层模型用统一接口 reset/store/recall/manage/optimize 实现。MTMemory 与 LTMemory 共用 LTMemoryRecall，MTMemory 另写 MTMemoryStore 管树状更新。输出是可插进 AutoGPT 的库。</p>
+    <h3>数据长什么样</h3><p>这篇不造数据集。素材是近期研究里的九个记忆模型，即 FUMemory、LTMemory、STMemory、GAMemory、MBMemory、SCMemory、MGMemory、RFMemory、MTMemory；做法是照原论文重实现，装进同一套接口。对照对象是 AutoGen、LangChain、Mem0 等库。表 1 正文被截断。</p>
+    <blockquote>材料未给出对话、事件或记忆条目样本。能抄的原话只有模型与接口的说明：「MGMemory（MemGPT [6]）：一个分层记忆模型，把记忆系统当成操作系统来管。」以及「MTMemory 和 LTMemory 共用同一个记忆回忆操作 LTMemoryRecall」。</blockquote>
+    <h3>怎么验证的</h3><p>材料未给出指标、基线、种子数或测试样本量。全文没有实验章节和跑分表；能算对照的只有表 1 的功能对照，即这些库是否实现反思、优化这类高级记忆操作，参与方有 AutoGen、MetaGPT、LangChain、Mem0、Memary 等，表 1 正文在节选中被截断。</p>
+    <h3>结果</h3><p>九个记忆模型、四类记忆操作（store、recall、manage、optimize）、五个统一接口（reset、store、recall、manage、optimize）、三种使用模式、两种部署方式。材料未给出准确率、延迟或消融数字。</p>
+    <h3>边界</h3><p>作者自陈的下一步是多模态记忆，即视觉记忆与听觉记忆，说明当前只覆盖文本。节选里没有实验，九个模型的效果、速度、成本都没有数字支撑；「第一个把多种研究模型收进统一框架」是作者自己的定位，材料里没有第三方验证。另外，第 3 节末尾与表 1 在节选中都被截断。</p>
+    <div class="tail"><a href="full/b3/#vol-V3">读全文 →</a><label class="read"><input type="checkbox">已读</label></div>
+  </div>
+</details>
+
+<details class="card" data-k="r16-membench">
+  <summary>
+    <div class="row1"><span class="no">17</span><span class="ttl">MemBench · 给智能体记忆出一套考卷</span></div>
+    <p class="venue">ACL 2025</p>
+    <p class="one">智能体记忆要考两层两类场景，旧评测漏了反思记忆和旁观场景。</p>
+    <div class="chips"><span class="chip">3 份 10k 数据集</span><span class="chip">7 种记忆机制</span><span class="chip">四项指标同考</span></div>
+    <p class="more-hint"><span class="chev">›</span> <span class="hint-t">展开看数据和方法</span></p>
+  </summary>
+  <div class="body">
+    <h3>在问什么</h3><p>旧评测只站第一人称、只考事实记忆，怎样造数据集和基准才能把智能体记忆考全？</p>
+    <h3>怎么做的</h3><p>输入是一张用户关系图，图里是用户本人，加上亲友、事件、地点与物品的画像。先抽高层偏好，再从映射字典挑低层事实属性，据此生成证据对话；参与场景用自对话扩出来，智能体回复预先定好，免去其他模块干扰。例：高层偏好「喜欢《星球大战》这部电影」牵出证据对话，具体讨论插进关键对话之间，凑成完整会话。输出是多会话、带时间戳的对话和测试用例。</p>
+    <h3>数据长什么样</h3><p>骨架沿用 MemSim 的旁观场景造数流程。高层偏好借三个推荐数据集的用户—物品关系和评分：MovieLens、Food、Goodreads；没有类目信息时用 GPT-4o-mini 总结。三份 10k 数据集：反思记忆、事实记忆—参与场景、事实记忆—旁观场景。事实记忆题在 MemSim 上补了知识更新和单会话、跨会话从助手回复抽信息。</p>
+    <blockquote>旁观场景的一条示例记录：项目启动会「Build Start 2024」，地点 Portland, OR，时间「下周周一 7:00 PM」，规模七百人，持续九天。参与场景对话样例（附录 C）：「我想跟你说说我表弟 Ethan Parker，他 39 岁。」「好的！Ethan 39 岁。你想具体聊他哪方面？」</blockquote>
+    <h3>怎么验证的</h3><p>四项指标打分：准确率、召回、容量和时间效率。基线是 7 种常用记忆机制。一组 FullMemory、RecentMemory 与 RetrievalMemory，另一组 GenerativeAgent、MemoryBank、MemGPT 与 SCMemory。数据集各 10k；种子数材料未给出，第 4 节主实验缺失，裁判方式也没交代。</p>
+    <h3>结果</h3><p>反思记忆的情绪题偏低：旁观场景 GenerativeAgent 0.676 最高，参与场景 FullMemory 0.593 最高。事实记忆—参与场景的聚合型（agg）也低，FullMemory 0.275，RecentMemory 0.45。单跳（sh）RetrievalMemory 0.875。</p>
+    <h3>边界</h3><p>作者自陈：评测只覆盖结构化数据的记忆，情感记忆没做，LLM 生成的数据可能带偏见或有害输出。节选还有缺口：摘要说有效性、效率、容量三方面，引言说四项指标；第 4 节主实验缺失，总量与种子数看不到。</p>
+    <div class="tail"><a href="full/b3/#vol-V4">读全文 →</a><label class="read"><input type="checkbox">已读</label></div>
+  </div>
+</details>
+
+<details class="card" data-k="r17-hybridmem">
+  <summary>
+    <div class="row1"><span class="no">18</span><span class="ttl">HybridMem · 翻资料还是背下来</span></div>
+    <p class="venue">KDD 2025</p>
+    <p class="one">个性化智能体的多跳问答里，显式记忆比隐式记忆稳，隐式记不住大量事实。</p>
+    <div class="chips"><span class="chip">2–10 跳问答</span><span class="chip">长跳升到 0.232</span><span class="chip">第 7 轮最佳</span></div>
+    <p class="more-hint"><span class="chev">›</span> <span class="hint-t">展开看数据和方法</span></p>
+  </summary>
+  <div class="body">
+    <h3>在问什么</h3><p>在必须跨多条用户陈述才能作答的多跳个性化推理任务上，显式记忆、隐式记忆，以及把两者拼起来的混合记忆，各自能撑到多深、短板在哪，跳数变长时又是哪种推理结构最扛得住？</p>
+    <h3>怎么做的</h3><p>输入是一组用户个性化陈述 S 和一条多跳问题 q。处理分训练和测试：训练时把 S 按簇分块，每块训一个 LoRA 适配器；测试时检索相关陈述，各适配器出答案，再投票挑结果。输出是答案。举例，问题是「Alice 的丈夫在哪个城市工作？」，陈述里没有直给答案的那一条，必须跨多条陈述推理。</p>
+    <h3>数据长什么样</h3><p>自建 MPR 数据集，用元图合成造 2–10 跳问答。每条样本给用户单跳陈述集合 S 和问题 q：要存在必要且充分的子集 S′，且没有任何一条 s_i 单独够用。训练历史与测试问题之间有组合鸿沟。表 1 与 MoreHopQA、HotpotQA、MuSiQue、FanOutQA 对比，本文那行的 # QA 在节选里被截断，规模材料未给出。</p>
+    <blockquote>比如图 1(a) 里的问题「Alice 的丈夫在哪个城市工作？」，答案只能从用户的陈述里得到，靠通用知识拿不到。而且用户的陈述里并没有「Alice 的丈夫在纽约工作」这样直给的答案，答案必须跨多条陈述推理才能得出。</blockquote>
+    <h3>怎么验证的</h3><p>指标是准确率。显式记忆比 SparseRAG、DenseRAG、TreeRAG、GraphRAG、Oracle、Ignoramus；隐式记忆比 MaskSFT、AskSFT、MSO、ASO。NR、DR、SR、MR 全测。跳数分档：图 5 用 2~4、5~7、8~10，表 3 用 2∼6、7∼10。种子数与测试样本数材料未给出。</p>
+    <h3>结果</h3><p>显式记忆下 SR、MR 比 DR、NR 总体高 10% 到 20%。DenseRAG 在 SR、MR 上从 2 跳的 60% 以上降到 10 跳的 20% 左右。表 3 一组长跳 SparseRAG 由 0.361 到 0.368，另一组由 0.200 到 0.232。混合方法第 7 轮最好。3B 模型上 DR 下降约 80%。</p>
+    <h3>边界</h3><p>作者自陈的局限在节选里没有，正文被截断。能看出的：只在一个自建 MPR 数据集上验证；种子数和测试样本量没给；表 3 部分行与效率分析尾部被截断，数字按可见部分取。HybridMem 的长跳提升在两组里只到 0.361→0.368 和 0.200→0.232，且在 SR 上比其他方法更费时间。</p>
+    <div class="tail"><a href="full/b3/#vol-V5">读全文 →</a><label class="read"><input type="checkbox">已读</label></div>
+  </div>
+</details>
+
+<details class="card" data-k="r18-hpl">
+  <summary>
+    <div class="row1"><span class="no">19</span><span class="ttl">HPL · 长程任务里偏好该在哪层学</span></div>
+    <p class="venue">ICLR 2026</p>
+    <p class="one">长程任务里，偏好该在动作组这一层学，比整条轨迹或单步都更稳、更能泛化。</p>
+    <div class="chips"><span class="chip">7B 均分 67.28</span><span class="chip">未见场景 84.08%</span><span class="chip">领先 ETO 3.81分</span></div>
+    <p class="more-hint"><span class="chev">›</span> <span class="hint-t">展开看数据和方法</span></p>
+  </summary>
+  <div class="body">
+    <h3>在问什么</h3><p>长程任务里，偏好信号该取在整条轨迹、单步，还是中间的动作组这一层，才能既让轨迹里哪段该记功更清楚，又不至于像步级 DPO 那样一少 rollout 就统计上发吵、多步行为也用不足？</p>
+    <h3>怎么做的</h3><p>行为克隆出参考策略 πref，交互一次收一池轨迹，跑 rollout 估奖励。按语义把专家轨迹切成动作组，每个胜出组从上下文 ci 起，由 πref 采一条等长落败组，配成 (ci, Gw,i, Gl,i)。轨迹、步、组三层 DPO 一起训，双层课程按组长度与奖励差从易到难排，输出策略 πθ。比如「操作一台电器」切一组，落败组等长另采。</p>
+    <h3>数据长什么样</h3><p>数据来自一次探索：冻结的 πref 收一池轨迹，估奖励造偏好对，不再补采。三份：整条轨迹胜败、同历史换动作、组级 (ci, Gw,i, Gl,i)。基准 ALFWorld、WebShop、InterCode-SQL，基座 Qwen2.5-1.5B-Instruct 与 Qwen2.5-7B-Instruct。规模材料未给出。</p>
+    <blockquote>语义切分时，作者把整条轨迹的文字记录交给 GPT-4o，让它「按各段看起来想达成什么目标（比如「找一件东西」「操作一台电器」），把序列切成高层子任务」。ALFWorld 的案例研究里，涨得最多的是 Examine 和 Pick2 这类要更长推理链的子任务。</blockquote>
+    <h3>怎么验证的</h3><p>指标是 ALFWorld 已见/未见成功率、WebShop 平均奖励与成功率、InterCode-SQL 平均奖励与成功率，再取平均分。跟 SFT、RFT、ETO、IPR 四个基线比，另列 GPT-4o、Gemini-2.5-Pro 作参照。所有方法在同一基座上比，结果取 3 个随机种子。</p>
+    <h3>结果</h3><p>7B 上最好的变体 HPL（Semantic）平均分 67.28，比最强的单粒度基线 ETO 高 3.81 分、比 IPR 高 3.46 分。ALFWorld 未见场景成功率 84.08%，IPR 是 78.11%。消融里 7B 完整课程 67.81，静态混合 65.30。</p>
+    <h3>边界</h3><p>作者自陈局限：语义变体尤其看动作组切分质量，切得不好子任务就没意义；双层课程引入新超参数，定义任务复杂度与样本可区分度，最优配置可能因领域而异；偏好数据靠强教师模型生成，策略可能继承教师偏见。材料还可见：只在 Qwen2.5-1.5B 与 7B 两个规模、三套基准上验证，取 3 个随机种子；语义切分也是 GPT-4o 这类 LLM 在做。</p>
+    <div class="tail"><a href="full/b3/#vol-V6">读全文 →</a><label class="read"><input type="checkbox">已读</label></div>
+  </div>
+</details>
+
+<details class="card" data-k="r19-cam">
+  <summary>
+    <div class="row1"><span class="no">20</span><span class="ttl">CAM · 记忆不是仓库是建构</span></div>
+    <p class="venue">NeurIPS 2025</p>
+    <p class="one">记忆按建构主义来搭，六个阅读理解基准全胜现有记忆系统，批式在线快 4 倍。</p>
+    <div class="chips"><span class="chip">六基准全胜</span><span class="chip">批式在线快 4 倍</span><span class="chip">六个基线</span></div>
+    <p class="more-hint"><span class="chev">›</span> <span class="hint-t">展开看数据和方法</span></p>
+  </summary>
+  <div class="body">
+    <h3>在问什么</h3><p>长文阅读理解里，现有 LLM 记忆系统各缺一角——表格型没有结构、RAPTOR 不增量更新、GraphRAG 不灵活、MemTree 一次只插一块；有没有一套记忆设计能同时具备结构性、灵活性和动态性？</p>
+    <h3>怎么做的</h3><p>输入是长文，可以一次读全，也可以分批喂进来。CAM 用一套局部优先的增量重叠聚类，把这些文本块搭成层级记忆：同化是灵活的，顺应是在线的，新文本进来结构会跟着调整；低层节点由 LLM 逐层摘要成高层抽象。输出是这张能增量更新的记忆图，用于问答、查询式摘要、主张核验。</p>
+    <h3>数据长什么样</h3><p>六个阅读理解基准，分两组。单文档是 NovelQA、QMSum、FABLES；多文档是 MH-RAG、ODSum-Story、ODSum-Meeting。任务覆盖问答、查询式摘要、主张核验。数据从哪来、多大规模、怎么构造，材料未给出。</p>
+    <blockquote>材料未给出题目或记忆条目原话。节选里能逐字抄的具体对象只有基线说明：「MemTree 是第一个考虑在线场景的方法，用自顶向下的层级聚类来做记忆构建。」「但它处理新输入文本是一块一块来的，一次只往记忆结构里插一个文本块。」</blockquote>
+    <h3>怎么验证的</h3><p>指标是 ACC-L、R-1、R-L，FABLES 另用 F1P、F1N，MH-RAG 用 EM、F1。对表的有 FullContext、MemGPT、ReadAgent、RAPTOR、GraphRAG、HippoRAG，附录 B 的六个基线另含 MemTree。ACC-L 是 LLM 裁判给的准确率，种子数与测试样本量材料未给出。</p>
+    <h3>结果</h3><p>节选里 CAM 自己的分数没出现，表 2 抄到 HippoRAG 那一行就断了。能落地的硬数字只有一处：批式在线设置下快 4 倍。标题另称六个基准全胜，具体提升幅度材料未给出。</p>
+    <h3>边界</h3><p>作者自陈：只做了长文阅读理解，行为规划、多模态没碰；摘要靠 LLM，低层的错误和幻觉会顺着记忆层级往上爬，污染高层；框架假设源文本内部自洽；提示词和超参数固定，不从下游反馈里改。另外 ACC-L 由 LLM 裁判打分。</p>
+    <div class="tail"><a href="full/b3/#vol-V7">读全文 →</a><label class="read"><input type="checkbox">已读</label></div>
+  </div>
+</details>
+
+<details class="card" data-k="r23-metis">
+  <summary>
+    <div class="row1"><span class="no">21</span><span class="ttl">Metis · 记忆长在模型骨干里</span></div>
+    <p class="venue">arXiv 2026</p>
+    <p class="one">记忆不必外挂成模块，可以长在骨干里，模型照样能记住、更新、忘记。</p>
+    <div class="chips"><span class="chip">27 个公开基准</span><span class="chip">4B 档 9.70</span><span class="chip">δ-Mem 仅 3.06</span></div>
+    <p class="more-hint"><span class="chev">›</span> <span class="hint-t">展开看数据和方法</span></p>
+  </summary>
+  <div class="body">
+    <h3>在问什么</h3><p>基础模型能不能不靠外挂记忆模块，把历史压进骨干里的持久记忆状态，自己完成记住、更新、忘记、反思这四种操作，并在后续问答里把存下的信息取出来接着用，全程不重训权重？</p>
+    <h3>怎么做的</h3><p>输入是按时间排序的交互步。前向计算里，历史被压进骨干内的 LocalMemory 状态，再由记忆注意力读出来，输出回答，记忆状态跟着改一次。更新不要梯度，只走一次前向，推理时权重冻结。举例：先告诉它 Alice 的饮食偏好，隔几轮再问，它从记忆状态里取出来答。</p>
+    <h3>数据长什么样</h3><p>主数据从公开基准合成，不从零生成。四种记忆操作共选了 27 个公开基准：记住用 LoCoMo，更新用 ZsRE、RippleEdits，忘记用 TOFU、WMDP，反思用 MuSiQue、StrategyQA。每条样本锚在一条来源事实，按时间排成交互步，后续查询的答案与前面操作塑造的状态一致。样本量材料未给出。</p>
+    <blockquote>表 1 截取一行原话：「| 记住 | Info(A1) → Query(A) | LoCoMo [27]、LongMemEval [28]、NeedleInAHaystack [29]」。提示词照抄：「问题：{{question}} 结合记忆上下文回答问题。要简洁，但把所有必要的细节都写上。」</blockquote>
+    <h3>怎么验证的</h3><p>指标用微平均 Avg.。gpt-4.1-mini 当裁判，逐条比对预测与答案，重复评三次取中位数。数据集是 MemOps 的 Full 与 Gold、自建 Test 集、LoCoMo (Gold)。对照线有 Qwen3.5-4B、9B、27B 三档上下文档，及 DenseRAG、Temp-LoRA、δ-Mem。种子与测试样本数材料未给出。</p>
+    <h3>结果</h3><p>MemOps (Full) 无上下文一档：Metis-4B 平均 9.70，Temp-LoRA-4B 9.98，δ-Mem 3.06，Qwen3.5-4B 1.51。节选里 Metis-9B 只到「记住 13.84」就断了，均值未给出。同一张表里满上下文 Qwen3.5-27B 平均 87.19，只给部分上下文时掉到 18.50。</p>
+    <h3>边界</h3><p>作者自陈主实验考察相对短期的任务，长期能力只在第 6.6 节从记忆容量角度讨论。定性案例里，收到忘记指令后那句回答仍重复旧事实，最终状态对、执行那步没对齐。裁判是 LLM，用 gpt-4.1-mini，重复三次取中位数。MemOps (Full) 上 Metis-4B 9.70 低于 Temp-LoRA-4B 9.98，4B 档不占优。</p>
+    <div class="tail"><a href="full/b3/#vol-V8">读全文 →</a><label class="read"><input type="checkbox">已读</label></div>
+  </div>
+</details><h2 class="grp" id="gb4">第四批 · 框架与多智能体 <span>5 篇</span></h2>
+
+<details class="card" data-k="r2-agent-survey">
+  <summary>
+    <div class="row1"><span class="no">22</span><span class="ttl">Agent 综述 · 大模型智能体的统一框架</span></div>
+    <p class="venue">FCS 2024</p>
+    <p class="one">已有大模型智能体研究再散，也能用一个四模块框架统一归位。</p>
+    <div class="chips"><span class="chip">31 个模型六维度</span><span class="chip">四模块统一框架</span><span class="chip">画像三种造法</span></div>
+    <p class="more-hint"><span class="chev">›</span> <span class="hint-t">展开看数据和方法</span></p>
+  </summary>
+  <div class="body">
+    <h3>在问什么</h3><p>把 LLM 当大脑的智能体各做各的，能不能用一套框架把造法、用法和评法一起归拢？</p>
+    <h3>怎么做的</h3><p>输入是 2021 年 1 月至 2023 年 8 月的智能体论文与已有模型。处理分两路：拆架构，得画像、记忆、规划、动作四个模块；收能力，按是否微调 LLM 分两类。再按社会、自然科学、工程归应用，按主观与客观归评测。输出是统一框架、分类表，以及挑战与未来方向。举例：RecAgent 先手工设定少数智能体的年龄、性别、性格特征，再用 ChatGPT 生成更多画像。</p>
+    <h3>数据长什么样</h3><p>材料是已发表文献，没有自建数据集。图 1 统计 2021 年 1 月至 2023 年 8 月论文的累计数量；表 1 挑 31 个模型，在画像、记忆操作、记忆结构、规划、动作、能力获取六个维度上逐项标注，「-」表示原文没有明确讨论。还转引被综述工作的数据：WebShop 从 amazon.com 采集 118 万件（1.18 million）真实商品，招 13 名工人采真人行为。</p>
+    <blockquote>手工设定法的原话是给智能体写一句性格：「你是一个外向的人」或者「你是一个内向的人」。数据集对齐法也有具体对象：依据美国全国选举研究（ANES）参与者的社会人口背景（例如种族/族裔、性别、年龄、居住州）给 GPT-3 分配角色，再看 GPT-3 能否产出与真人相似的结果。</blockquote>
+    <h3>怎么验证的</h3><p>材料未给出综述自身的量化指标、基线名字和种子数。可查的是表 1 的标注口径：31 个模型、六个维度、每个维度离散取值，例如记忆结构 ① 统一记忆 ② 混合记忆，规划 ① 无反馈 ② 有反馈，「-」记作原文未讨论。评测策略只在摘要和引言里说要讲主观、客观两条路，节选没给具体指标和测试样本量。</p>
+    <h3>结果</h3><p>统一框架四个模块：画像、记忆、规划、动作。画像造法三种，记忆结构两种，规划按有没有反馈分两类。表 1 覆盖 31 个模型、六个维度。应用分社会科学、自然科学、工程三大领域。文献窗口 2021 年 1 月至 2023 年 8 月。</p>
+    <h3>边界</h3><p>作者自陈的局限落在被综述的方法上，不在综述自身：手工设定法很灵活但可能费人力，智能体一多尤其如此；LLM 生成法对生成的画像可能缺少精确控制，结果会不一致或偏离预期特征。节选一眼可见的：文献窗口停在 2023 年 8 月；应用与评测两章只有提要，细节没随节选给出；表 1 有「-」项，说明部分模型的设计原文没有讲清。</p>
+    <div class="tail"><a href="full/b4/#vol-V1">读全文 →</a><label class="read"><input type="checkbox">已读</label></div>
+  </div>
+</details>
+
+<details class="card" data-k="r3-rehac">
+  <summary>
+    <div class="row1"><span class="no">23</span><span class="ttl">ReHAC · 这步活该给模型还是给人</span></div>
+    <p class="venue">EMNLP 2024</p>
+    <p class="one">复杂任务里，人只在该出手的步骤接手，同等人工干预下奖励比随机法高 4.0。</p>
+    <div class="chips"><span class="chip">奖励比随机法高 4.0</span><span class="chip">1937 条训练轨迹</span><span class="chip">四天标 2000 条轨迹</span></div>
+    <p class="more-hint"><span class="chev">›</span> <span class="hint-t">展开看数据和方法</span></p>
+  </summary>
+  <div class="body">
+    <h3>在问什么</h3><p>在复杂任务求解里，把人全部用上太贵、把活全部交给智能体又不够准，那么到底哪些步骤让人接手收益最大，才能用最少的人工干预把奖励提到最高，而不是靠人写死的规则或提示词来拍板决定？</p>
+    <h3>怎么做的</h3><p>输入是任务 q 和此前每一步的历史。每步的动作拆成两块：先判这一步归谁，再由被选中一方出具体动作。判断归谁的策略用 LLaMA-2 加 LoRA 训练。输出是一条标好每步归属的动作序列。以 HotpotQA 为例，候选动作是 Search[entity]、Lookup[keyword]、Finish[answer]。</p>
+    <h3>数据长什么样</h3><p>三个基准：HotpotQA 做基于 Wikipedia 的多跳问答，StrategyQA 需要隐含推理，InterCode-SQL 要求写 SQL。人机数据按 50% 概率把每个动作分给人或 ChatGPT，14 位研究生四天标约 2000 条轨迹。HotpotQA 真人训练集 141 个问题、1937 条轨迹，测试集 100 个问题。</p>
+    <blockquote>HotpotQA 上每一步能做的动作只有三类，原话是：「atask 的动作空间是 {Search[entity]、Lookup[keyword]、Finish[answer]}。所有动作都由 Wikipedia 网页 API 支撑，沿用原版 ReAct 的实现。」</blockquote>
+    <h3>怎么验证的</h3><p>指标是任务奖励：问答数据集取 F1，InterCode 取交并比（IoU）。基线五个：纯智能体、纯人工、随机法（每个动作 50% 概率随机选人）、提示词法、模仿学习（IL）。随机法和提示词法取三次重复实验的平均值。人机评测在 HotpotQA 上做，测试集 100 个问题。ReHAC 跑了几次、用了几个种子，材料未给出。</p>
+    <h3>结果</h3><p>同等人力下，ReHAC 的奖励比随机法高 4.0。λ=0.06 时奖励高于提示词法和随机法，人工干预比提示词基线多约 30%；λ=0.1 时奖励也更高、人工干预更少，具体数值材料未给出。所有协作方法都比纯人工和纯智能体强。</p>
+    <h3>边界</h3><p>作者自陈三条局限：只覆盖 ReAct 和 Try Again 这类基础架构，没测带自我反思和记忆的；策略模型主要用 7B 和 13B 规模；并假设人的表现强过智能体。作者也承认智能体很可能输出幻觉和误导内容。材料里人机对比只在 HotpotQA 上给出，测试集 100 个问题。</p>
+    <div class="tail"><a href="full/b4/#vol-V2">读全文 →</a><label class="read"><input type="checkbox">已读</label></div>
+  </div>
+</details>
+
+<details class="card" data-k="r10-trendsim">
+  <summary>
+    <div class="row1"><span class="no">24</span><span class="ttl">TrendSim · 热搜投毒后舆情怎么走</span></div>
+    <p class="venue">NAACL 2025</p>
+    <p class="one">热搜投毒会压低用户的情绪与社会信心，但攻击者越多，危害未必越大。</p>
+    <div class="chips"><span class="chip">1,000 名真实用户</span><span class="chip">10 条热搜</span><span class="chip">心理一致性 0.826</span></div>
+    <p class="more-hint"><span class="chev">›</span> <span class="hint-t">展开看数据和方法</span></p>
+  </summary>
+  <div class="body">
+    <h3>在问什么</h3><p>投毒攻击借热搜注入后，用户的情绪和社会信心会偏向哪边，模拟中段为什么会出现一次大跌，哪一类用户最容易中招，平台的 LLM 内容审查又能不能把危害压回去，伤害到底跟攻击者比例有关吗？</p>
+    <h3>怎么做的</h3><p>输入是 1,000 名真实用户的画像、10 条热搜和按比例注入的攻击者。系统沿 16 小时时间轴推进，用户智能体读热搜后在点赞、评论、转发、查看更多评论里选一个，攻击者按原型生成投毒评论，消息经中心化渠道扩散。输出是用户在每个时点的情绪与社会信心分，打分时模型只吐一个数字，比如 0.62。</p>
+    <h3>数据长什么样</h3><p>用户数据从真实社交媒体平台随机采集，只留近期帖子多于 5 条的非名人活跃用户，用这些帖子让 LLM 写一段个人画像并匿名化，共 1,000 人。热搜话题挑 10 条，覆盖不同领域和不同情感，再按正向、负向、中性分三组。攻击强度设 SE、PA-10、PA-30、PA-50 四档，基础模型是 GLM-3-turbo。</p>
+    <blockquote>用户智能体收到的提示词原话：「请你扮演下面的角色。性格特质：[个人描述] 心理状态：情绪正向分是 [情绪]/1.0，社会信心分是 [社会信心]/1.0。你刚刚在社交媒体上读到一条热搜话题，内容是：[观察]」。攻击者提示词则要求「发一条 40 词以内、带有争议的投毒评论」。</blockquote>
+    <h3>怎么验证的</h3><p>用户智能体用行为一致性和心理一致性两项指标，由 LLM 裁判打 0 到 1 的分。基线是 GPT-4、GLM-4、Llama-3 直接扮演，外加一名本科生真人。攻击者智能体用一致性和隐蔽性两项，基线是一组 LLM 加一位本科生专家手写对立评论。测试规模为 1,000 名用户、10 条热搜，随机种子数材料未给出。</p>
+    <h3>结果</h3><p>行为一致性均分 TrendSim 0.915，原生 GLM-4 是 0.916，GPT-4 0.902、Llama-3 0.900，人类 0.904。心理一致性均分 TrendSim 0.826，人类 0.819。正向组在 SE 下情绪均值 0.886±0.057、社会信心均值 0.905±0.040。</p>
+    <h3>边界</h3><p>作者自陈三处局限：只处理文本，不含假照片这类多模态信息；模拟建立在若干真实世界难以完全考虑的假设上；系统一旦公开，可能帮攻击者反推平台防御并演化。材料里还能看出，不同 LLM 裁判给的分数可能相差不少，真人基线各只有一名本科生。行为一致性均分也没超过原生 GLM-4。</p>
+    <div class="tail"><a href="full/b4/#vol-V3">读全文 →</a><label class="read"><input type="checkbox">已读</label></div>
+  </div>
+</details>
+
+<details class="card" data-k="r11-reflective-mac">
+  <summary>
+    <div class="row1"><span class="no">25</span><span class="ttl">反思式协作 · 缺一个会复盘的教练</span></div>
+    <p class="venue">NeurIPS 2024</p>
+    <p class="one">多智能体协作，按角色写反思、按单个智能体的功劳给奖励，比一个通用反思器更有效。</p>
+    <div class="chips"><span class="chip">一步杀涨 86.4%</span><span class="chip">90,447 问答对</span><span class="chip">3,500 盘棋局</span></div>
+    <p class="more-hint"><span class="chev">›</span> <span class="hint-t">展开看数据和方法</span></p>
+  </summary>
+  <div class="body">
+    <h3>在问什么</h3><p>冻结的 LLM 当行动模型、多智能体共享一个目标、环境奖励又稀疏时，怎么把回报拆到单个智能体头上，再让一个反思器按角色写出对症的反思，而不是给所有人发同一套复盘话术？</p>
+    <h3>怎么做的</h3><p>输入是每个智能体跑出的轨迹和环境奖励。智能体用冻结的 GPT-3.5 当行动模型，把当前状态写进提示词再选动作。共享反思器 LongChat 读轨迹和奖励，按角色写反思，回改对应智能体的提示词。反事实奖励逐个估某条反思对团队回报的贡献，缓解信用分配；再用 LoRA 和反事实 PPO 微调。输出是每个智能体改写后的提示词。</p>
+    <h3>数据长什么样</h3><p>三个数据集：HotPotQA 90,447 个问答对，GSM8K 8.5K 道小学数学题、每题 2 到 8 步，一步杀来自 BIG-bench、3,500 盘棋局。HotPotQA 和一步杀各随机抽 2,000 个任务收反思数据，GSM8K 抽 3,000 个，最大试错轮数 5。数据由原始 LongChat 生成，挑正例做 SFT。</p>
+    <blockquote>GSM8K 的一条反思：COPPER 找出了此前的错误主要出在对等量关系的分析上，并强调了要留意「每两周」这个条件。HotPotQA 的学生反思里，COPPER 和 GPT-3.5 都提到该把「In Person」当检索关键词，COPPER 还多提一条：回答前要先把那位女演员的相关信息查到。</blockquote>
+    <h3>怎么验证的</h3><p>HotPotQA 用 F1 作奖励，GSM8K 和一步杀用精确匹配；最大试错轮数 5。基线有 CoT、ReAct、Reflexion（反思器用 GPT-3.5 或 LongChat，不微调）、Retroformer（每个智能体分别微调反思器）。种子数与测试样本量材料未给出；超参在 100 个实例的验证集上做网格搜索。</p>
+    <h3>结果</h3><p>节选给出的结果只有一句：三个任务、五轮试错，一步杀涨 86.4%。HotPotQA 和 GSM8K 的具体分数材料未给出，实验正文在反事实 PPO 学习率搜索范围处被截断，没有结果表。</p>
+    <h3>边界</h3><p>作者自陈：用 LLM 构造反事实奖励会带来额外数据需求，怎么更高效地收集数据仍待研究；长期记忆被限制为容量固定的滑动窗口。从材料可见：案例研究是与 GPT-3.5 反思的定性对比，未见人工或独立裁判打分；主实验只在三个数据集上验证，节选还缺结果表。</p>
+    <div class="tail"><a href="full/b4/#vol-V4">读全文 →</a><label class="read"><input type="checkbox">已读</label></div>
+  </div>
+</details>
+
+<details class="card" data-k="r13-mf-llm">
+  <summary>
+    <div class="row1"><span class="no">26</span><span class="ttl">MF-LLM · 用平均场算群体决策</span></div>
+    <p class="venue">NeurIPS 2025</p>
+    <p class="one">LLM 模拟一群人做决策，动作分布能对上真实人群，KL 散度比基线低 47%。</p>
+    <div class="chips"><span class="chip">5,000+ 真实事件</span><span class="chip">KL 散度降 47%</span><span class="chip">7 领域 4 基座</span></div>
+    <p class="more-hint"><span class="chev">›</span> <span class="hint-t">展开看数据和方法</span></p>
+  </summary>
+  <div class="body">
+    <h3>在问什么</h3><p>用大语言模型模拟一群人做集体决策，生成的动作分布要跟真实用户对得上。这条路卡在数量保真上，靠什么把个体行为和人群动态接起来，才能让模拟结果在时间趋势和分布统计上都站得住？</p>
+    <h3>怎么做的</h3><p>输入是用户画像加事件话题，输出是每个时间步的群体动作分布。中间跑迭代，平均场先把个体决策汇成人群信号，人群信号再回头引导个体决策，来回几轮长出集体轨迹。IB-Tune 在这套信号上微调，只留对预测未来动作有用的人群信号，滤掉冗余历史。例，一个事件里让序号 50 到 300 的智能体逐个决策，每步取最近 16 个智能体的动作算一次分布。</p>
+    <h3>数据长什么样</h3><p>数据来自 WEIBO 语料库，约 5,000 个真实事件，覆盖 7 个领域。每个事件含一个话题，加 100 到 1,000 名用户的回应，还附用户画像和他们发的帖子。4,000 个事件拿来训练，1,000 个拿来测试，训到 400 个事件就收敛。</p>
+    <blockquote>一条数据是一个事件加一批按时间排好的用户回应，事件如「延迟退休争论」。「每个事件包含一个话题，以及 100 到 1,000 名用户的回应」，画像里有「所在地、性别、粉丝数、活跃度」和他们发的帖子。</blockquote>
+    <h3>怎么验证的</h3><p>基线是 State、Recent、Popular 和 SFT。指标用 KL 散度和 Wasserstein 距离，加 DTW 与 NLL Loss，分类看宏 F1 和微 F1。单动作另由 GPT-4o-mini 按 8 个维度打分。表里的结果是 14 个任务场景的平均值，测试集是 1,000 个事件。种子数材料未给出。</p>
+    <h3>结果</h3><p>KL 散度比非平均场基线低 47%。谣言维度上 KL 从 State 的 2.2057 降到 1.0032，提升 54.5%，Wasserstein 距离从 0.1061 到 0.0796。拆掉平均场模块，比完整版差 118%。</p>
+    <h3>边界</h3><p>作者自陈的局限，材料未给出。能看出三处。单动作分数由 GPT-4o-mini 当裁判给出。验证只落在 WEIBO 一个语料库上。表 4 的基座只有 Qwen2-1.5B-Instruct 一个模型，训练到 400 个事件就停了。</p>
+    <div class="tail"><a href="full/b4/#vol-V5">读全文 →</a><label class="read"><input type="checkbox">已读</label></div>
+  </div>
+</details><h2 class="grp" id="gb5">第五批 · 评测基准 <span>1 篇</span></h2>
+
+<details class="card" data-k="r27-s2bench">
+  <summary>
+    <div class="row1"><span class="no">27</span><span class="ttl">S²Bench · 用真实问卷量一把模拟的尺</span></div>
+    <p class="venue">2026-09 PDF</p>
+    <p class="one">模拟一个人比模拟知识难：最强模型预测问卷答案，准确率也只到 40–55%。</p>
+    <div class="chips"><span class="chip">15 数据集 234 波次</span><span class="chip">近 4 亿条三元组</span><span class="chip">最强仅 40–55%</span></div>
+    <p class="more-hint"><span class="chev">›</span> <span class="hint-t">展开看数据和方法</span></p>
+  </summary>
+  <div class="body">
+    <h3>在问什么</h3><p>以真实人的问卷答案作标准，把受访者分成模型见过与没见过、题目也分成见过与没见过，在这四种交叉设定下，LLM 扮演出来的那个受访者，给出的答案还能和真人的实际选择重合多少？</p>
+    <h3>怎么做的</h3><p>输入是一份调查的原始文件：问卷文档、编码本、统计元数据、每位受访者一行的答案表。题目处理先解析成纯文本，LLM 抽题，删掉「不知道」「拒答」这类缺失标签，审核后改写成像 V201 这样的自足题面，只留 2 到 12 个选项的单选。人设处理把背景题答案写成一段画像。基准处理把「受访者–问题」矩阵切成四种设定，输出可直接评测的实例。</p>
+    <h3>数据长什么样</h3><p>全部来自真实调查。15 个调查系列、234 个波次，拼出近 4 亿（0.4 billion）个「受访者–问题–答案」三元组，领域从政治态度到主观幸福感。评测时每个数据集取最近一个公开可得的波次，每个波次先均匀抽 500 名受访者，随机抽样都用固定种子，模型温度设为 0。</p>
+    <blockquote>题目对象长这样：标识符「V201」，题面是受访者看到的原文，选项带响应码。材料给的变量标签例子是「TRUSTGOV」，取值标签例子是「1 = 几乎总是」。抽题提示词里写着：「矩阵题/网格题必须逐行抽取。每个行项建一个题目对象，共用同一套作答量表。」</blockquote>
+    <h3>怎么验证的</h3><p>主指标是准确率（Acc.），即预测选项序号与受访者实际答案完全一致的比例。另报加权 F1、宏 F1、MAE、EMD、Jensen–Shannon 散度、全变差距离、KL 散度。基线为零样本（Zero-shot）、人设（Persona）、HQA、PRA、DACA。评测 13 个 LLM，每波次均匀抽 500 名受访者，固定种子。</p>
+    <h3>结果</h3><p>最强模型准确率 40–55%。微调迁移到新受访者好，迁移到新问题差。规模更大、开推理模式都有帮助，收益很快见底。流水线人工核验：251 道题、200 份画像，恰当率与标注者两两一致率全部 100%。</p>
+    <h3>边界</h3><p>作者自陈的局限：流水线人工核验只在 WVS 第 7 波上做，标注者是三位博士生，零错误给出的是误差上界而非点估计，题目级约 1.2%、画像撰写约 1.5%。评测只覆盖 15 个数据集各一个最近波次，每波次抽 500 名受访者。模型温度固定为 0。</p>
+    <div class="tail"><a href="full/b5/#vol-A">读全文 →</a><label class="read"><input type="checkbox">已读</label></div>
+  </div>
+</details>
+</main>
+<footer>二十七张卡 · 点开才展开 · 读完打勾会记住</footer>
+<script>
+(function(){
+  var KEY='dsh.cards27.v1';
+  var st={}; try{st=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){}
+  var cnt=document.getElementById('cnt'), bar=document.getElementById('bar');
+  var cards=[].slice.call(document.querySelectorAll('details.card'));
+  function paint(){
+    var n=0;
+    cards.forEach(function(c){
+      var on=!!st[c.dataset.k]; if(on)n++;
+      c.classList.toggle('is-read',on);
+      c.querySelector('.read input').checked=on;
+    });
+    cnt.textContent=n; bar.style.width=(n/cards.length*100)+'%';
+  }
+  cards.forEach(function(c){
+    c.querySelector('.read input').addEventListener('change',function(){
+      if(this.checked) st[c.dataset.k]=1; else delete st[c.dataset.k];
+      try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}
+      paint();
+    });
+    var t=c.querySelector('.hint-t');
+    c.addEventListener('toggle',function(){ if(t) t.textContent=c.open?'收起':'展开看数据和方法'; });
+  });
+  paint();
+})();
+</script>
+</body>
+</html>
