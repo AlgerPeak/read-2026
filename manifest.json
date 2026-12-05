@@ -1,0 +1,22 @@
+{
+ "name": "陈旭组 27 篇论文卡片",
+ "short_name": "二十七篇",
+ "start_url": "/",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#9a5b3a",
+ "icons": [
+  {
+   "src": "/icon-180.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  },
+  {
+   "src": "/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}
